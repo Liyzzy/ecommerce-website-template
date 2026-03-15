@@ -1,0 +1,91 @@
+# Implement Real Authentication with Sanity and NextAuth
+
+This plan outlines the integration of real authentication for the e-commerce template, substituting the hardcoded mockup with a functioning backend using **Sanity** as the database and **NextAuth** for session management.
+
+## User Review Required
+
+- **Database Choice**: We will use Sanity to store user data, as requested.
+- **Dependency Addition**: We will add `bcryptjs` for secure password hashing.
+- **Authentication Method**: We will implement Credentials-based authentication (Email/Password).
+
+## Proposed Changes
+
+### Configuration and Dependencies
+Update package setup to support safe password hashing.
+
+#### [NEW] [bcryptjs dependency] (via npm install)
+Add `bcryptjs` and `@types/bcryptjs` to securely hash user passwords before storing them in Sanity.
+
+---
+
+### Sanity Schema
+Define a `user` schema to store registered user data.
+
+#### [NEW] `src/sanity/schemas/user.ts`
+Create a document schema for users containing:
+- First Name
+- Last Name
+- Email (must be unique)
+- Password (hashed)
+- Phone (optional)
+- Role
+
+#### [MODIFY] `src/sanity/schemas/index.ts`
+Export the new `user` schema so it is registered in Sanity Studio.
+
+---
+
+### NextAuth Configuration
+Set up `next-auth` to interact with our Sanity backend.
+
+#### [NEW] `src/auth.ts` (or equivalent NextAuth setup)
+Configure NextAuth v5 (as `next-auth@^5.0.0-beta.30` is in `package.json`):
+- Implement the `Credentials` provider.
+- In the `authorize` function, fetch the user from Sanity by email and verify the password hash using `bcryptjs`.
+- Configure session and JWT callbacks to safely include the user's ID, name, email, and phone in the active session context.
+
+#### [NEW] `src/app/api/auth/[...nextauth]/route.ts`
+Implement NextAuth's API route handlers for GET and POST requests.
+
+#### [NEW] `src/app/api/register/route.ts`
+Create a dedicated API route to handle new user registration:
+- Accept first name, last name, email, password.
+- Validate inputs.
+- Hash password.
+- Create a new `user` document in Sanity via the backend write client.
+
+---
+
+### Frontend Updates
+Refactor the UI mockups to communicate with the real authentication backend.
+
+#### [MODIFY] `src/app/register/page.tsx`
+- Replace fake delay with a real `fetch` call to `/api/register`.
+- Handle success/error states securely.
+- Automatically sign the user in after successful registration using NextAuth's `signIn`.
+
+#### [MODIFY] `src/app/login/page.tsx`
+- Replace fake delay with the `signIn("credentials", ...)` call from NextAuth.
+- Show invalid credentials errors effectively.
+
+#### [MODIFY] `src/app/account/page.tsx`
+- Fetch the active session using NextAuth.
+- Display the authenticated user's real name and email instead of "John Doe".
+
+#### [MODIFY] `src/app/account/settings/page.tsx`
+- Hydrate the fields with actual user data from the session.
+- Wire up the form to an API route (to be created, e.g., `/api/user/update`) to persist profile changes back to Sanity.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Run `npm run lint` and `npm run build` to ensure type safety and build success.
+
+### Manual Verification
+1. Open Sanity Studio and verify the "User" schema exists.
+2. Sign up as a new user in the browser.
+3. Check Sanity Studio to see if the new user document was created and the password is secure (hashed).
+4. Log out and try to log in with correct/incorrect credentials.
+5. In the Account tab, change the user's details and check if updates successfully save to Sanity.

@@ -1,0 +1,30 @@
+# Integration of Sanity with NextAuth
+
+We have successfully replaced the mock frontend authentication with a real backend integration using Sanity and NextAuth!
+
+## What We Accomplished
+- **Sanity User Schema**: Added a new document type `user` in your Sanity backend to store users' names, emails, and hashed passwords.
+- **NextAuth Integration**: Configured [src/auth.ts](file:///c:/Users/User/Documents/MyProjects/Website_Projects/revision-ecommerce-template-demo/src/auth.ts) to manage user sessions securely.
+- **Registration**: Created an API route (`/api/register`) that encrypts passwords via `bcryptjs` and saves new accounts straight into Sanity.
+- **Login / Logout**: Updated the Login page to authenticate against the Sanity database using NextAuth `credentials` provider. Added a working Sign Out button.
+- **Profile Updates**: Your Account page now reads live data. We also implemented an endpoint to save changes from the Settings page back to Sanity.
+
+## Next Steps for the User
+For NextAuth and Sanity to work properly in your local environment, you need two final configuration steps:
+
+1. **Add an Auth Secret**: NextAuth requires a secret string used to hash tokens. Add this to your `.env.local`:
+   ```env
+   AUTH_SECRET="your_random_secret_string"
+   ```
+2. **Add a Sanity API Token**: Our code needs write-access to create users in your Sanity dataset.
+   - Go to your project on [manage.sanity.io](https://manage.sanity.io/)
+   - Under **API**, navigate to **Tokens** and click "Add API token".
+   - Name it, give it **Editor** permissions, and save it.
+   - Add it to your `.env.local` file:
+     ```env
+     SANITY_API_TOKEN="your_generated_token"
+     ```
+
+Once you've added these variables, completely restart your Next.js development server (cancel the terminal command and run `npm run dev` again) so it detects the new `.env` variables.
+
+Then, try registering a new account and then edit the profile to see it sync beautifully!
