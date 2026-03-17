@@ -1,0 +1,76 @@
+ALL reviews in DB:
+[
+  {
+    "_id": "LBRy0x6E5f3ZYVVFRCo3QR",
+    "comment": "Very nice",
+    "createdAt": "2026-03-17T20:41:57.603Z",
+    "productRef": "prod-1",
+    "rating": 4,
+    "status": "approved",
+    "userRef": "LmnXOkuQqTWMk2vgba3ndX"
+  },
+  {
+    "_id": "LBRy0x6E5f3ZYVVFRCoBLQ",
+    "comment": "Very nice",
+    "createdAt": "2026-03-17T20:42:30.875Z",
+    "productRef": "prod-3",
+    "rating": 5,
+    "status": "approved",
+    "userRef": "LmnXOkuQqTWMk2vgba3ndX"
+  },
+  {
+    "_id": "fRYWkTs9BV3skEux75dUX2",
+    "comment": "Persistence test - should show Tester ",
+    "createdAt": "2026-03-16T02:30:03.508Z",
+    "productRef": "prod-1",
+    "rating": 5,
+    "status": "approved",
+    "userRef": "fRYWkTs9BV3skEux73cPkq"
+  }
+]
+
+Products:
+[
+  {
+    "_id": "prod-1",
+    "name": "Kadazan Beaded Necklace"
+  },
+  {
+    "_id": "prod-2",
+    "name": "Rungus Longhouse Basket"
+  },
+  {
+    "_id": "prod-3",
+    "name": "Sabah Batik Sarong"
+  },
+  {
+    "_id": "prod-4",
+    "name": "Tenom Coffee Gift Set"
+  },
+  {
+    "_id": "prod-5",
+    "name": "Mount Kinabalu Art Print"
+  },
+  {
+    "_id": "prod-6",
+    "name": "Bajau Pearl Earrings"
+  }
+]
+
+Query result for prod-1:
+[
+  {
+    "_id": "LBRy0x6E5f3ZYVVFRCo3QR",
+    "comment": "Very nice",
+    "createdAt": "2026-03-17T20:41:57.603Z",
+    "rating": 4,
+    "userName": "Iyzman Daniel"
+  },
+  {
+    "_id": "fRYWkTs9BV3skEux75dUX2",
+    "comment": "Persistence test - should show Tester ",
+    "createdAt": "2026-03-16T02:30:03.508Z",
+    "rating": 5,
+    "userName": "Tester User"
+  }
+]
